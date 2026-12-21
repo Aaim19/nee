@@ -1,0 +1,297 @@
+/* importing the font */
+@import url('https://fonts.googleapis.com/css2?family=Rouge+Script&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Rouge Script', cursive;
+    background: linear-gradient(45deg, #FCF8D5, #F4E8B1); /* neewas fav colour */
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    overflow-x: hidden;
+}
+
+/* burnt paper */
+.parchment-card {
+    /*loading the burnt paper */
+    background-image: url(parchment.png);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+
+    /* no square box and shadows*/
+    box-shadow: none;
+    border: none;
+
+    /* size of the burnt paper */
+    padding: 90px 60px;
+    text-align: center;
+    color: #3e2723;
+    max-width: 320px;
+
+    /* shadow */
+    filter: drop-shadow(0 15px 20px #00000050);
+}
+
+/* the keypad */
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+    margin-top: 10px;
+}
+
+/* the keypad button */
+.keypad button {
+    padding: 14px 0;
+    font-family: 'Georgia', serif;
+    font-size: medium;
+    font-weight: bold;
+    color: #3e2723;
+    background: linear-gradient(90deg, #f9ecc8, #dec28b);
+    border: 1px solid #7a5230;
+    border-radius: 100px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #6e4726, 0 6px 10px #00000033;
+    transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.2s ease;
+}
+
+.keypad button:hover {
+    background: linear-gradient(145deg, #fff3d1, #e6cb95);
+}
+
+.keypad button:active {
+    transform: translateX(3px);
+    box-shadow: 0 1px 0 #6e4726, 0 2px 4px #00000033;
+}
+
+.action-btn {
+    font-size: 13px !important;
+    letter-spacing: 0.5px;
+    background: linear-gradient(145deg, #e0c088, #b88b52) !important;
+}
+
+#code-display {
+    font-family: 'Georgia', serif;
+    font-size: 26px;
+    letter-spacing: 10px;
+    color: #2b1810;
+    background: #f5e6c4b3;
+    border-bottom: 2px solid #5c3a21;
+    border-radius: 6px;
+    padding: 8px 10px;
+    margin: 12px 0 16px 0;
+    font-weight: bold;
+}
+
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    width: fit-content;
+    max-width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.8s ease;
+}
+
+.container.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.side-photos {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.paper-scrap {
+    width: 150px;
+    height: 190px;
+    padding: 16px;
+    background-image: url('parchment.png');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    filter: drop-shadow(0 8px 12px #0000004d);
+    transition: transform 0.3s ease;
+    box-sizing: border-box;
+}
+
+.paper-scrap img {
+    width: 85%;
+    height: 85%;
+    object-fit: cover;
+    border-radius: 4px;
+    filter: sepia(0.2) contrast(0.9) brightness(0.9);
+}
+
+.left .photo-card:nth-child(1) { transform: rotate(-8deg); }
+.left .photo-card:nth-child(2) { transform: rotate(5deg); }
+.right .photo-card:nth-child(1) { transform: rotate(7deg); }
+.right .photo-card:nth-child(2) { transform: rotate(-6deg); }
+
+.paper-scrap:hover {
+    transform: scale(1.08) rotate(0deg) !important;
+    z-index: 10;
+}
+
+/* Wrong code shake animation */
+@keyframes shakeCard {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-10px); }
+    40% { transform: translateX(10px); }
+    60% { transform: translateX(-8px); }
+    80% { transform: translateX(8px); }
+}
+
+.shake {
+    animation: shakeCard 0.4s ease;
+}
+
+/* Popup modal */
+.popup-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    justify-content: center;
+    align-items: center;
+    z-index: 50;
+}
+
+.popup-overlay.show {
+    display: flex;
+}
+
+.popup-box {
+    background: #f9ecc8;
+    border: 2px solid #7a5230;
+    border-radius: 10px;
+    padding: 24px 30px;
+    text-align: center;
+    color: #3e2723;
+    max-width: 280px;
+    width: 90%;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+}
+
+.popup-box h2 {
+    margin: 0 0 6px 0;
+    font-size: 36px;
+    font-weight: normal;
+}
+
+.popup-box p {
+    margin: 0 0 16px 0;
+    font-family: 'Georgia', serif;
+    font-size: 14px;
+}
+
+.popup-btn {
+    padding: 8px 22px;
+    font-family: 'Georgia', serif;
+    font-size: 14px;
+    font-weight: bold;
+    color: #3e2723;
+    background: linear-gradient(90deg, #f9ecc8, #dec28b);
+    border: 1px solid #7a5230;
+    border-radius: 100px;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #6e4726;
+}
+
+/* STAGE 1: VINTAGE BROWNISH-YELLOWISH BLOCK HEART + "HEY MILOVE!" */
+.heart-intro {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(45deg, #FCF8D5, #F4E8B1);
+    pointer-events: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 40;
+    opacity: 1;
+    transition: opacity 0.9s ease;
+}
+
+.heart-intro.fade-out {
+    opacity: 0;
+}
+
+.intro-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+.intro-greeting {
+    margin: 0;
+    font-family: 'Rouge Script', cursive;
+    font-size: 54px;
+    line-height: 1;
+    color: #4a2e1b;
+    text-shadow: 0 2px 8px rgba(249, 236, 200, 0.9), 0 4px 10px rgba(62, 39, 35, 0.2);
+    opacity: 0;
+    transform: translateY(8px);
+    animation: greetingPopUp 0.6s ease 0.15s forwards;
+}
+
+.pixel-heart-grid {
+    display: grid;
+    grid-template-columns: repeat(13, 16px);
+    grid-template-rows: repeat(11, 16px);
+    gap: 4px;
+}
+
+.pixel-cell {
+    width: 16px;
+    height: 16px;
+    background: transparent;
+}
+
+.pixel-block {
+    background: linear-gradient(135deg, #9c6b3b, #6e4726);
+    border: 1px solid rgba(62, 39, 35, 0.35);
+    border-radius: 2px;
+    box-shadow: 0 3px 8px rgba(62, 39, 35, 0.25);
+    opacity: 0;
+    transform: scale(0.3);
+    animation: blockPopIn 0.3s ease forwards;
+}
+
+.pixel-block.highlight {
+    background: linear-gradient(135deg, #e6c88a, #c79f5c);
+}
+
+@keyframes greetingPopUp {
+    0% {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes blockPopIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+

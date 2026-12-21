@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex, nofollow">
+    <title>For You Milove ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Stage 1: Heart + "Hey Milove!" pops up first and gradually fades away -->
+    <div id="heart-intro" class="heart-intro">
+        <div class="intro-stack">
+            <p class="intro-greeting">Hey Milove!</p>
+            <div id="pixel-heart-grid" class="pixel-heart-grid"></div>
+        </div>
+    </div>
+
+    <!-- Stage 2: Lock screen appears after the heart fades away -->
+    <div class="container" id="lock-container">
+        <div class="side-photos left">
+            <div class="photo-card paper-scrap">
+                <img src="Fnee2.jpg">
+            </div>
+            <div class="photo-card paper-scrap">
+                <img src="Fnee3.jpg">
+            </div>
+        </div>
+
+        <div class="parchment-card" id="parchment-card">
+            <h1>Enter the Code Milove</h1>
+            <p>Hint: you told me in 19 nov at 2pm</p>
+            <div id="code-display">_ _ _ _</div>
+            <div class="keypad">
+                <button onclick="addDigit('1')">1</button>
+                <button onclick="addDigit('2')">2</button>
+                <button onclick="addDigit('3')">3</button>
+                <button onclick="addDigit('4')">4</button>
+                <button onclick="addDigit('5')">5</button>
+                <button onclick="addDigit('6')">6</button>
+                <button onclick="addDigit('7')">7</button>
+                <button onclick="addDigit('8')">8</button>
+                <button onclick="addDigit('9')">9</button>
+                <button onclick="clearCode()" class="action-btn">Clear</button>
+                <button onclick="addDigit('0')">0</button>
+                <button onclick="checkPasscode()" class="action-btn">Enter</button>
+            </div>
+        </div>
+
+        <div class="side-photos right">
+            <div class="photo-card paper-scrap">
+                <img src="Fnee1.jpg">
+            </div>
+            <div class="photo-card paper-scrap">
+                <img src="Fnee4.jpg">
+            </div>
+        </div>
+    </div>
+
+    <!-- Wrong code popup -->
+    <div id="wrong-popup" class="popup-overlay">
+        <div class="popup-box">
+            <h2>Wrong Code</h2>
+            <p>Wrong passcode, try again!</p>
+            <button onclick="closePopup()" class="popup-btn">Okay</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
