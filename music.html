@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music For Neewa</title>
+    <link rel="stylesheet" href="music.css">
+</head>
+<body>
+
+    <!-- Top stitched ribbon -->
+    <header class="top-ribbon">
+        <div class="ribbon-inner">
+            <a href="birthday.html" class="back-btn">← Back to Doors</a>
+            <span class="door-tag">02 / Music Envelope</span>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <section class="intro-section">
+            <h1 class="page-title">Songs For You</h1>
+            <p class="page-subtitle">Press the button on the envelope to unseal and listen.</p>
+        </section>
+
+        <!-- ENVELOPE STAGE -->
+        <section class="envelope-stage">
+            <div class="envelope-box" id="envelope-box">
+
+                <!-- Actual Envelope Front (No Photo Cards) -->
+                <div class="envelope-closed" id="envelope-closed">
+                    <div class="env-top-flap" id="env-top-flap"></div>
+                    <div class="env-left-fold" aria-hidden="true"></div>
+                    <div class="env-right-fold" aria-hidden="true"></div>
+                    <div class="env-bottom-fold" aria-hidden="true"></div>
+
+                    <div class="env-front-content">
+                        <span class="env-address-tag">TO: NEEWA · FROM: AAIM</span>
+                        <h2 class="env-title">Open it love</h2>
+                        <span class="wax-seal" aria-hidden="true">♥</span>
+                        <button type="button" id="open-envelope-btn" class="open-btn">
+                            Open Envelope ✉
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Opened Envelope Inside -->
+                <div class="envelope-opened" id="envelope-opened">
+                    <div class="opened-top-bar">
+                        <span class="opened-label">Inside the Envelope</span>
+                        <button type="button" id="close-envelope-btn" class="close-btn">
+                            Fold Back Up
+                        </button>
+                    </div>
+
+                    <!-- Rolling CD + Track Controls -->
+                    <div class="cd-player">
+                        <div class="cd-disc" id="cd-disc">
+                            <div class="cd-label">
+                                <span id="cd-track-num">01</span>
+                            </div>
+                            <div class="cd-hole"></div>
+                        </div>
+
+                        <div class="track-info">
+                            <span class="now-playing-tag" id="status-tag">PAUSED</span>
+                            <h3 id="current-title">Constellation</h3>
+                            <p id="current-artist" class="track-sub">Jade LeMac · Dreamy &amp; starry</p>
+
+                            <div class="player-controls">
+                                <button type="button" id="play-pause-btn" class="ctrl-btn">▶ Play</button>
+                                <span id="time-display" class="time-text">0:00</span>
+                            </div>
+
+                            <input type="range" id="seek-bar" class="seek-bar" value="0" min="0" max="100" step="1">
+                        </div>
+                    </div>
+
+                    <!-- Three Songs Selector -->
+                    <div class="song-list">
+                        <button
+                            type="button"
+                            class="song-card active"
+                            data-track="0"
+                        >
+                            <span class="song-num">♪ 01</span>
+                            <span class="song-name">Constellation</span>
+                            <span class="song-artist-mini">Jade LeMac</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            class="song-card"
+                            data-track="1"
+                        >
+                            <span class="song-num">♪ 02</span>
+                            <span class="song-name">A Little Death</span>
+                            <span class="song-artist-mini">The Neighbourhood</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            class="song-card"
+                            data-track="2"
+                        >
+                            <span class="song-num">♪ 03</span>
+                            <span class="song-name">Ojos Tristes</span>
+                            <span class="song-artist-mini">The Marías &amp; Selena Gomez</span>
+                        </button>
+                    </div>
+
+                    <!-- Rolling / Scrolling Lyrics with Flower Accents -->
+                    <div class="lyrics-box">
+                        <div class="lyrics-header">
+                            <img src="flower1.png" alt="" class="flower-accent left-flower" aria-hidden="true">
+                            <span class="lyrics-label">Lyrics</span>
+                            <img src="flower2.png" alt="" class="flower-accent right-flower" aria-hidden="true">
+                        </div>
+
+                        <p id="song-vibe" class="song-vibe"></p>
+
+                        <div class="lyrics-viewport" id="lyrics-viewport">
+                            <div class="lyrics-track" id="lyrics-track"></div>
+                        </div>
+                    </div>
+
+                    <audio id="audio-player" preload="metadata" src="constellation.mp3"></audio>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Bottom Navigation -->
+        <footer class="bottom-nav">
+            <a href="memory.html" class="nav-pill">← Memory</a>
+            <a href="birthday.html" class="nav-pill">Back to Hub</a>
+        </footer>
+    </main>
+
+    <script src="music.js"></script>
+</body>
+</html>

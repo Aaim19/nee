@@ -1,0 +1,312 @@
+@import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background-color: #d1ad59;
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            rgba(92, 64, 51, 0.025) 0px,
+            rgba(92, 64, 51, 0.025) 1px,
+            transparent 1px,
+            transparent 3px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            rgba(92, 64, 51, 0.025) 0px,
+            rgba(92, 64, 51, 0.025) 1px,
+            transparent 1px,
+            transparent 3px
+        ),
+        radial-gradient(circle at top, #fbf7ed 0%, #f5efe0 65%, #efe5cf 100%);
+    color: #3d241c;
+    font-family: 'Playfair Display', serif;
+    overflow-x: hidden;
+}
+/* TOP STITCHED BURGUNDY RIBBON */
+.top-ribbon {
+    width: 100%;
+    background-color: #6d182b;
+    padding: 6px 0;
+    box-shadow: 0 3px 10px rgba(61, 36, 28, 0.16);
+}
+
+.stitch-line {
+    border-top: 1.5px dashed rgba(255, 245, 238, 0.75);
+    border-bottom: 1.5px dashed rgba(255, 245, 238, 0.75);
+    height: 8px;
+    width: 100%;
+}
+
+/* MAIN LAYOUT */
+.hero {
+    min-height: calc(100vh - 26px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 28px 20px 44px;
+}
+
+.scrapbook-stage {
+    position: relative;
+    width: 100%;
+    max-width: 920px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 28px;
+    padding: 16px 10px;
+}
+
+/* DOODLE STARS & CONFETTI */
+.doodle-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.doodle-star {
+    fill: none;
+    stroke: #7a6354;
+    stroke-width: 1.4;
+    stroke-linejoin: round;
+    opacity: 0.75;
+}
+
+.confetti {
+    fill: #8d6e58;
+    opacity: 0.6;
+}
+
+/* CENTER STAGGERED CALLIGRAPHY */
+.title-block {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    min-width: 270px;
+}
+
+.script-happy,
+.script-birthday,
+.script-name {
+    font-family: 'Alex Brush', cursive;
+    font-weight: normal;
+    color: #3a1f18;
+    margin: 0;
+}
+
+.script-happy {
+    font-size: 92px;
+    line-height: 0.85;
+    transform: translateX(-34px) rotate(-3deg);
+}
+
+.script-birthday {
+    font-size: 88px;
+    line-height: 0.88;
+    transform: translateX(32px) rotate(-2deg);
+    margin-top: 2px;
+}
+
+.script-name {
+    font-size: 64px;
+    line-height: 0.92;
+    transform: translateX(18px) rotate(-2deg);
+    margin-top: 4px;
+}
+
+/* POLAROID CARDS WITH TAPE & HANDWRITTEN CAPTIONS */
+.polaroid {
+    position: relative;
+    z-index: 2;
+    width: 176px;
+    padding: 9px 9px 10px 9px;
+    background-color: #fcfaf4;
+    border: 1px solid #e2d7c3;
+    border-radius: 2px;
+    box-shadow: 0 10px 22px rgba(61, 36, 28, 0.14);
+    --tilt: 0deg;
+    transform: rotate(var(--tilt));
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.polaroid::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-1.5deg);
+    width: 58px;
+    height: 16px;
+    background-color: rgba(217, 188, 134, 0.82);
+    border-left: 1px dashed rgba(120, 95, 70, 0.25);
+    border-right: 1px dashed rgba(120, 95, 70, 0.25);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.polaroid img {
+    width: 100%;
+    height: 152px;
+    object-fit: cover;
+    display: block;
+}
+
+.polaroid-caption {
+    font-family: 'Alex Brush', cursive;
+    font-size: 27px;
+    color: #4a3128;
+    text-align: right;
+    margin: 6px 4px 0 0;
+    line-height: 1;
+}
+
+.photo-left {
+    --tilt: -7deg;
+}
+
+.photo-right {
+    --tilt: 7deg;
+}
+
+.polaroid:hover {
+    transform: translateY(-4px) rotate(var(--tilt)) scale(1.02);
+    box-shadow: 0 14px 26px rgba(61, 36, 28, 0.2);
+}
+
+/* PROMPT LINE */
+.pick-prompt {
+    position: relative;
+    z-index: 2;
+    font-style: italic;
+    font-size: 16px;
+    color: #563d34;
+    margin: 14px 0 22px 0;
+    text-align: center;
+}
+
+/* THREE CLICKABLE DOORS */
+.doors-row {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    max-width: 720px;
+    width: 100%;
+}
+
+.door-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 196px;
+    height: 86px;
+    text-decoration: none;
+    color: #3d241c;
+    background-color: #fbf7ed;
+    border: 1px solid #d5c5ad;
+    border-radius: 6px;
+    box-shadow: 0 5px 12px rgba(61, 36, 28, 0.08);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+}
+
+.door-card:hover {
+    transform: translateY(-3px);
+    background-color: #fffdf8;
+    box-shadow: 0 9px 18px rgba(61, 36, 28, 0.14);
+}
+
+.door-active-style {
+    box-shadow: 0 7px 16px rgba(61, 36, 28, 0.14);
+}
+
+.door-icon,
+.door-icon-group {
+    font-size: 18px;
+    line-height: 1.2;
+    margin-bottom: 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.door-title {
+    font-size: 15px;
+    color: #482e25;
+}
+
+/* Little burgundy pin on the third card */
+.red-pin {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #7b1d26;
+    box-shadow: inset -2px -2px 3px rgba(0, 0, 0, 0.25);
+}
+
+/* ENTRANCE ANIMATION PRESERVING TILT */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px) rotate(var(--tilt, 0deg));
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(var(--tilt, 0deg));
+    }
+}
+
+.anim-item {
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards;
+}
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.35s; }
+.delay-3 { animation-delay: 0.6s; }
+.delay-4 { animation-delay: 0.85s; }
+.delay-5 { animation-delay: 1.1s; }
+
+/* RESPONSIVE STACKING ON SMALLER SCREENS */
+@media (max-width: 760px) {
+    .scrapbook-stage {
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .doodle-layer {
+        display: none;
+    }
+
+    .script-happy,
+    .script-birthday {
+        font-size: 72px;
+        transform: none;
+    }
+
+    .script-name {
+        font-size: 52px;
+        transform: none;
+    }
+
+    .door-card {
+        width: 100%;
+        max-width: 280px;
+    }
+}

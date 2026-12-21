@@ -1,0 +1,376 @@
+@import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(180deg, #fffbe0 0%, #f7e7ab 50%, #f1d782 100%);
+    color: #3e2723;
+    font-family: 'Playfair Display', serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* BLOWING FLOWERS OVERLAY */
+#breeze-garden {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 20;
+    overflow: hidden;
+}
+
+.blowing-flower {
+    position: absolute;
+    height: auto;
+    opacity: 0;
+    user-select: none;
+    pointer-events: none;
+    filter: drop-shadow(0 8px 14px rgba(62, 39, 35, 0.16));
+    animation: blowAcross var(--duration, 3.2s) ease-out var(--delay, 0s) forwards;
+}
+
+@keyframes blowAcross {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) rotate(0deg) scale(0.8);
+    }
+    20% {
+        opacity: 0.96;
+    }
+    75% {
+        opacity: 0.9;
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--drift-x, 160px), var(--drift-y, -650px)) rotate(var(--spin, 120deg)) scale(1.08);
+    }
+}
+
+/* GRADUAL WEBPAGE SHOWCASE */
+.reveal-stage {
+    opacity: 0;
+    transform: translateY(14px);
+    animation: showcasePage 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+}
+
+@keyframes showcasePage {
+    0% {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* STICKY TOP RIBBON */
+.top-ribbon {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    width: 100%;
+    background-color: #6b1d2f;
+    padding: 10px 24px;
+    border-bottom: 2px dashed #f7efe6;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+.ribbon-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.back-btn {
+    color: #fff8e7;
+    text-decoration: none;
+    font-size: 15px;
+    transition: opacity 0.2s ease;
+}
+
+.back-btn:hover {
+    opacity: 0.8;
+}
+
+.door-tag {
+    color: #f5e29e;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* MAIN SCROLLABLE CONTAINER */
+.page-content {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 55px 24px 90px 24px;
+}
+
+/* SECTION 1: INTRO */
+.intro-section {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.page-title {
+    font-family: 'Alex Brush', cursive;
+    font-size: 86px;
+    font-weight: normal;
+    margin: 0;
+    line-height: 1;
+    color: #3e2723;
+}
+
+.page-subtitle {
+    font-size: 16px;
+    color: #5d4037;
+    margin-top: 8px;
+    font-style: italic;
+}
+
+/* SECTION 2: VINTAGE LETTER CARD */
+.letter-card {
+    background-color: #fffdf6;
+    border: 1.5px solid #d5c29d;
+    border-radius: 8px;
+    padding: 36px 40px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+    line-height: 1.85;
+    font-size: 17px;
+    margin-bottom: 85px;
+}
+
+.letter-date {
+    font-size: 14px;
+    color: #8b5a2b;
+    letter-spacing: 1px;
+    margin-top: 0;
+}
+
+.letter-sign {
+    font-family: 'Alex Brush', cursive;
+    font-size: 38px;
+    margin: 24px 0 0 0;
+    color: #3e2723;
+}
+
+/* SECTION 3: LITTLE MOMENTS PHOTO ROW */
+.memories-section {
+    text-align: center;
+    margin-bottom: 100px;
+}
+
+.section-heading {
+    font-family: 'Alex Brush', cursive;
+    font-size: 58px;
+    font-weight: normal;
+    text-align: center;
+    margin: 0 0 36px 0;
+    color: #3e2723;
+}
+
+.photo-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 28px;
+}
+
+/* SHARED TAPED POLAROID STYLING */
+.polaroid {
+    position: relative;
+    flex-shrink: 0;
+    width: 220px;
+    padding: 10px 10px 16px 10px;
+    background-color: #fcfaf4;
+    border: 1px solid #dfd0b2;
+    border-radius: 3px;
+    box-shadow: 0 10px 20px rgba(62, 39, 35, 0.14);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.polaroid::before {
+    content: '';
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    width: 68px;
+    height: 17px;
+    background-color: rgba(227, 211, 182, 0.85);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.polaroid img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.caption {
+    font-family: 'Alex Brush', cursive;
+    font-size: 27px;
+    text-align: center;
+    margin: 10px 0 0 0;
+    color: #3e2723;
+    line-height: 1;
+}
+
+.tilt-left { transform: rotate(-3deg); }
+.tilt-right { transform: rotate(3deg); }
+
+.polaroid:hover {
+    transform: translateY(-5px) rotate(0deg) scale(1.03);
+    box-shadow: 0 14px 26px rgba(62, 39, 35, 0.2);
+}
+
+/* SECTION 4: PHOTOS + LITTLE NOTEPADS DOWN THE SCROLL */
+.notes-gallery-section {
+    margin-top: 20px;
+    margin-bottom: 70px;
+}
+
+.notes-gallery-section .section-heading {
+    margin-bottom: 55px;
+}
+
+.memory-entry {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 44px;
+    margin-bottom: 100px;
+}
+
+/* Alternates photo & notepad sides on every 2nd entry */
+.memory-entry:nth-of-type(even) {
+    flex-direction: row-reverse;
+}
+
+.memory-entry .polaroid {
+    width: 245px;
+}
+
+.memory-entry .polaroid img {
+    height: 225px;
+}
+
+/* RULED VINTAGE NOTEPAD */
+.notepad {
+    position: relative;
+    flex: 1;
+    max-width: 460px;
+    min-height: 245px;
+    padding: 24px 28px 28px 46px;
+    background-color: #fffef9;
+    border: 1px solid #d8c8a8;
+    border-radius: 4px;
+    box-shadow: 0 10px 22px rgba(62, 39, 35, 0.1);
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        rgba(139, 90, 43, 0.18) 32px
+    );
+    background-position: 0 58px;
+}
+
+/* Vertical red margin line on notepad */
+.notepad::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 32px;
+    width: 1.5px;
+    background-color: rgba(168, 50, 68, 0.35);
+}
+
+.tilt-right-subtle { transform: rotate(1.2deg); }
+.tilt-left-subtle { transform: rotate(-1.2deg); }
+
+.notepad-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.note-date {
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #8b5a2b;
+}
+
+.note-pin {
+    color: #7b1d26;
+    font-size: 14px;
+}
+
+.note-title {
+    font-family: 'Alex Brush', cursive;
+    font-size: 38px;
+    font-weight: normal;
+    margin: 0 0 10px 0;
+    line-height: 1.1;
+    color: #3e2723;
+}
+
+.note-body {
+    font-size: 16px;
+    line-height: 32px;
+    margin: 0;
+    color: #4a3128;
+}
+
+/* BOTTOM NAVIGATION */
+.bottom-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 26px;
+    border-top: 1px dashed #bfa880;
+}
+
+.nav-pill {
+    text-decoration: none;
+    color: #3e2723;
+    background-color: #fffdf6;
+    border: 1.5px solid #c9b796;
+    padding: 11px 22px;
+    border-radius: 6px;
+    font-size: 15px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.nav-pill:hover {
+    background-color: #fff6d6;
+    transform: translateY(-2px);
+}
+
+/* RESPONSIVE STACKING ON SMALLER SCREENS */
+@media (max-width: 740px) {
+    .memory-entry,
+    .memory-entry:nth-of-type(even) {
+        flex-direction: column;
+        gap: 28px;
+        margin-bottom: 85px;
+    }
+
+    .notepad {
+        width: 100%;
+    }
+}
