@@ -2,9 +2,9 @@ const breezeGarden = document.getElementById("breeze-garden");
 
 // Put your exact PNG filenames from the Nee folder here
 const flowerImages = [
-    "flower1.png",
-    "flower2.png",
-    "flower3.png"
+    "flower1.jpg",
+    "flower2.jpg",
+    "flower3.jpg"
 ];
 
 function createBlowingFlower(index) {
