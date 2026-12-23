@@ -16,23 +16,22 @@ body {
 
 /* burnt paper */
 .parchment-card {
-    /*loading the burnt paper */
-    background-image: url(parchment.jpg);
-    background-size: 100% 100%;
+    position: relative;
+    overflow: hidden;
+    background-color: #f3e2c1;
+    background-image: url("parchment.jpg");
+    background-size: cover;
+    background-position: center;
     background-repeat: no-repeat;
+    transform: scale(1.0); /* keep layout crisp */
 
-    /* no square box and shadows*/
-    box-shadow: none;
     border: none;
-
-    /* size of the burnt paper */
+    border-radius: 6px;
     padding: 90px 60px;
     text-align: center;
     color: #3e2723;
     max-width: 320px;
-
-    /* shadow */
-    filter: drop-shadow(0 15px 20px #00000050);
+    box-shadow: 0 15px 24px rgba(0, 0, 0, 0.31);
 }
 
 /* the keypad */
@@ -112,19 +111,25 @@ body {
 }
 
 .paper-scrap {
+    position: relative;
     width: 150px;
     height: 190px;
     padding: 16px;
+    background-color: #f3e2c1;
     background-image: url('parchment.jpg');
-    background-size: 100% 100%;
+    background-size: 116% 116%;
+    background-position: center;
     background-repeat: no-repeat;
+    border-radius: 4px;
+    overflow: hidden;
     display: flex;
     justify-content: center;
     align-items: center;
-    filter: drop-shadow(0 8px 12px #0000004d);
+    box-shadow: 0 8px 14px rgba(0, 0, 0, 0.3);
     transition: transform 0.3s ease;
     box-sizing: border-box;
 }
+
 
 .paper-scrap img {
     width: 85%;
