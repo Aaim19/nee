@@ -1,302 +1,81 @@
-/* importing the font */
-@import url('https://fonts.googleapis.com/css2?family=Rouge+Script&display=swap');
-
-body {
-    margin: 0;
-    padding: 0;
-    font-family: 'Rouge Script', cursive;
-    background: linear-gradient(45deg, #FCF8D5, #F4E8B1); /* neewas fav colour */
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: black;
-    overflow-x: hidden;
-}
-
-/* burnt paper */
+/* Main passcode box (replaces parchment.jpg) */
 .parchment-card {
     position: relative;
-    overflow: hidden;
-    background-color: #f3e2c1;
-    background-image: url("parchment.jpg");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    transform: scale(1.0); /* keep layout crisp */
-
-    border: none;
-    border-radius: 6px;
-    padding: 90px 60px;
+    background: linear-gradient(165deg, #fffaf4 0%, #f8ece2 58%, #f1dfd4 100%);
+    border: 1.5px solid #c99d92;
+    border-radius: 14px;
+    padding: 46px 36px;
     text-align: center;
-    color: #3e2723;
-    max-width: 320px;
-    box-shadow: 0 15px 24px rgba(0, 0, 0, 0.31);
+    color: #3b2421;
+    max-width: 340px;
+    width: 100%;
+    box-shadow:
+        0 18px 34px rgba(59, 36, 33, 0.14),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.7);
 }
 
-/* the keypad */
-.keypad {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 7px;
-    margin-top: 10px;
-}
-
-/* the keypad button */
-.keypad button {
-    padding: 14px 0;
-    font-family: 'Georgia', serif;
-    font-size: medium;
-    font-weight: bold;
-    color: #3e2723;
-    background: linear-gradient(90deg, #f9ecc8, #dec28b);
-    border: 1px solid #7a5230;
-    border-radius: 100px;
-    cursor: pointer;
-    box-shadow: 0 4px 0 #6e4726, 0 6px 10px #00000033;
-    transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.2s ease;
-}
-
-.keypad button:hover {
-    background: linear-gradient(145deg, #fff3d1, #e6cb95);
-}
-
-.keypad button:active {
-    transform: translateX(3px);
-    box-shadow: 0 1px 0 #6e4726, 0 2px 4px #00000033;
-}
-
-.action-btn {
-    font-size: 13px !important;
-    letter-spacing: 0.5px;
-    background: linear-gradient(145deg, #e0c088, #b88b52) !important;
-}
-
-#code-display {
-    font-family: 'Georgia', serif;
-    font-size: 26px;
-    letter-spacing: 10px;
-    color: #2b1810;
-    background: #f5e6c4b3;
-    border-bottom: 2px solid #5c3a21;
-    border-radius: 6px;
-    padding: 8px 10px;
-    margin: 12px 0 16px 0;
-    font-weight: bold;
-}
-
-.container {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 40px;
-    width: fit-content;
-    max-width: 100%;
-    padding: 20px;
-    box-sizing: border-box;
-    opacity: 0;
+.parchment-card::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1px dashed rgba(166, 114, 108, 0.55);
+    border-radius: 10px;
     pointer-events: none;
-    transition: opacity 0.8s ease;
 }
 
-.container.is-visible {
-    opacity: 1;
-    pointer-events: auto;
-}
-
-.side-photos {
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
-}
-
+/* Side photo frames (clean scrapbook cards instead of parchment scraps) */
 .paper-scrap {
     position: relative;
-    width: 150px;
-    height: 190px;
-    padding: 16px;
-    background-color: #f3e2c1;
-    background-image: url('parchment.jpg');
-    background-size: 116% 116%;
-    background-position: center;
-    background-repeat: no-repeat;
-    border-radius: 4px;
-    overflow: hidden;
+    width: 164px;
+    height: 204px;
+    padding: 10px 10px 26px;
+    background: linear-gradient(180deg, #fffdf9 0%, #f8efe6 100%);
+    border: 1px solid #d2aba0;
+    border-radius: 8px;
     display: flex;
     justify-content: center;
     align-items: center;
-    box-shadow: 0 8px 14px rgba(0, 0, 0, 0.3);
-    transition: transform 0.3s ease;
+    box-shadow: 0 12px 22px rgba(59, 36, 33, 0.14);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
     box-sizing: border-box;
+    overflow: hidden;
 }
 
+.paper-scrap::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1px dashed rgba(178, 128, 122, 0.45);
+    border-radius: 5px;
+    pointer-events: none;
+}
 
-.paper-scrap img {
-    width: 85%;
-    height: 85%;
+.photo-card img {
+    width: 100%;
+    height: 100%;
     object-fit: cover;
     border-radius: 4px;
-    filter: sepia(0.2) contrast(0.9) brightness(0.9);
+    display: block;
 }
 
-.left .photo-card:nth-child(1) { transform: rotate(-8deg); }
-.left .photo-card:nth-child(2) { transform: rotate(5deg); }
-.right .photo-card:nth-child(1) { transform: rotate(7deg); }
-.right .photo-card:nth-child(2) { transform: rotate(-6deg); }
+/* Subtle scrapbook tilt per side */
+.side-photos.left .photo-card:nth-child(1) {
+    transform: rotate(-3deg);
+}
+
+.side-photos.left .photo-card:nth-child(2) {
+    transform: rotate(2.5deg);
+}
+
+.side-photos.right .photo-card:nth-child(1) {
+    transform: rotate(3deg);
+}
+
+.side-photos.right .photo-card:nth-child(2) {
+    transform: rotate(-2.5deg);
+}
 
 .paper-scrap:hover {
-    transform: scale(1.08) rotate(0deg) !important;
-    z-index: 10;
+    transform: rotate(0deg) translateY(-3px);
+    box-shadow: 0 16px 26px rgba(59, 36, 33, 0.2);
 }
-
-/* Wrong code shake animation */
-@keyframes shakeCard {
-    0%, 100% { transform: translateX(0); }
-    20% { transform: translateX(-10px); }
-    40% { transform: translateX(10px); }
-    60% { transform: translateX(-8px); }
-    80% { transform: translateX(8px); }
-}
-
-.shake {
-    animation: shakeCard 0.4s ease;
-}
-
-/* Popup modal */
-.popup-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.45);
-    justify-content: center;
-    align-items: center;
-    z-index: 50;
-}
-
-.popup-overlay.show {
-    display: flex;
-}
-
-.popup-box {
-    background: #f9ecc8;
-    border: 2px solid #7a5230;
-    border-radius: 10px;
-    padding: 24px 30px;
-    text-align: center;
-    color: #3e2723;
-    max-width: 280px;
-    width: 90%;
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
-}
-
-.popup-box h2 {
-    margin: 0 0 6px 0;
-    font-size: 36px;
-    font-weight: normal;
-}
-
-.popup-box p {
-    margin: 0 0 16px 0;
-    font-family: 'Georgia', serif;
-    font-size: 14px;
-}
-
-.popup-btn {
-    padding: 8px 22px;
-    font-family: 'Georgia', serif;
-    font-size: 14px;
-    font-weight: bold;
-    color: #3e2723;
-    background: linear-gradient(90deg, #f9ecc8, #dec28b);
-    border: 1px solid #7a5230;
-    border-radius: 100px;
-    cursor: pointer;
-    box-shadow: 0 3px 0 #6e4726;
-}
-
-/* STAGE 1: VINTAGE BROWNISH-YELLOWISH BLOCK HEART + "HEY MILOVE!" */
-.heart-intro {
-    position: fixed;
-    inset: 0;
-    background: linear-gradient(45deg, #FCF8D5, #F4E8B1);
-    pointer-events: none;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 40;
-    opacity: 1;
-    transition: opacity 0.9s ease;
-}
-
-.heart-intro.fade-out {
-    opacity: 0;
-}
-
-.intro-stack {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 14px;
-}
-
-.intro-greeting {
-    margin: 0;
-    font-family: 'Rouge Script', cursive;
-    font-size: 54px;
-    line-height: 1;
-    color: #4a2e1b;
-    text-shadow: 0 2px 8px rgba(249, 236, 200, 0.9), 0 4px 10px rgba(62, 39, 35, 0.2);
-    opacity: 0;
-    transform: translateY(8px);
-    animation: greetingPopUp 0.6s ease 0.15s forwards;
-}
-
-.pixel-heart-grid {
-    display: grid;
-    grid-template-columns: repeat(13, 16px);
-    grid-template-rows: repeat(11, 16px);
-    gap: 4px;
-}
-
-.pixel-cell {
-    width: 16px;
-    height: 16px;
-    background: transparent;
-}
-
-.pixel-block {
-    background: linear-gradient(135deg, #9c6b3b, #6e4726);
-    border: 1px solid rgba(62, 39, 35, 0.35);
-    border-radius: 2px;
-    box-shadow: 0 3px 8px rgba(62, 39, 35, 0.25);
-    opacity: 0;
-    transform: scale(0.3);
-    animation: blockPopIn 0.3s ease forwards;
-}
-
-.pixel-block.highlight {
-    background: linear-gradient(135deg, #e6c88a, #c79f5c);
-}
-
-@keyframes greetingPopUp {
-    0% {
-        opacity: 0;
-        transform: translateY(8px);
-    }
-    100% {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes blockPopIn {
-    0% {
-        opacity: 0;
-        transform: scale(0.3);
-    }
-    100% {
-        opacity: 1;
-        transform: scale(1);
-    }
-}
-
